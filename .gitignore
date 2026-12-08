@@ -1,0 +1,32 @@
+# 빌드 산출물 (용량이 크고 빌드하면 다시 생긴다)
+build/
+Debug/
+Release/
+*.o
+*.obj
+*.d
+*.su
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+
+# CubeMX 임시 파일
+mx.scratch
+
+# clangd 인덱스 캐시
+.cache/
+
+# 개인 로컬 설정 (PC마다 경로·버전이 다르다)
+.vscode/
+.settings/
+.claude/settings.local.json
+
+# JSON 설정 파일. CMakePresets.json은 빌드에 필요하므로 포함한다.
+*.json
+!CMakePresets.json
+
+# OS
+.DS_Store
+Thumbs.db
