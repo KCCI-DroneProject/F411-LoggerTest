@@ -43,7 +43,7 @@ static bool KLogger_CanOutput(void)
 }
 
 /* 스케줄러 시작 전에는 태스크가 하나뿐이라 뮤텍스 없이 출력한다. */
-static bool KLogger_Lock(void)
+static bool KLogger_TryLock(void)
 {
     if (osKernelGetState() != osKernelRunning)
     {
@@ -76,7 +76,11 @@ static void KLogger_TransmitBuffer(int length)
 
 void KLogger_Print(uint8_t level, const char *format, ...)
 {
-    if (level == K_LOG_LEVEL_NONE || level > logLevel || !KLogger_CanOutput() || !KLogger_Lock())
+    if (level == K_LOG_LEVEL_NONE || level > logLevel || !KLogger_CanOutput())
+    {
+        return;
+    }
+    if (!KLogger_TryLock())
     {
         return;
     }
@@ -112,7 +116,11 @@ void KLogger_Print(uint8_t level, const char *format, ...)
 
 void KLogger_Printf(const char *format, ...)
 {
-    if (!KLogger_CanOutput() || !KLogger_Lock())
+    if (!KLogger_CanOutput())
+    {
+        return;
+    }
+    if (!KLogger_TryLock())
     {
         return;
     }
@@ -128,7 +136,11 @@ void KLogger_Printf(const char *format, ...)
 
 void KLogger_Write(const uint8_t *data, uint16_t size)
 {
-    if (!KLogger_CanOutput() || !KLogger_Lock())
+    if (!KLogger_CanOutput())
+    {
+        return;
+    }
+    if (!KLogger_TryLock())
     {
         return;
     }
